@@ -1,0 +1,16 @@
+name: DOOM bauen
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q doom-middle-finger-edition.zip -d game
+      - run: docker run --rm -v "$PWD/game:/work" ubuntu:20.04 sh /work/doom/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doom-website
+          path: game/public
